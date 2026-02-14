@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Yuleimi 💖</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Arial', sans-serif;
+    }
+
+    body {
+        background: black;
+        color: white;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 2.2em;
+        color: #ff4d6d;
+        text-shadow: 0 0 10px #ff4d6d;
+        z-index: 2;
+    }
+
+    #heart {
+        font-size: 120px;
+        cursor: pointer;
+        color: red;
+        transition: transform 0.2s;
+        text-shadow: 0 0 20px red;
+        z-index: 2;
+    }
+
+    #heart:hover {
+        transform: scale(1.2);
+    }
+
+    /* Frases flotando */
+    .floating-text {
+        position: absolute;
+        color: #ffd6e0;
+        font-size: 1.2em;
+        animation: floatUp 10s linear forwards;
+        pointer-events: none;
+        text-shadow: 0 0 5px pink;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-300px);
+            opacity: 0;
+        }
+    }
+
+    /* Estrellas */
+    .star {
+        position: absolute;
+        background: white;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        from { opacity: 0.3; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<h1>TE AMO YULEIMI 💖<br>FELIZ 14 DE FEBRERO</h1>
+<div id="heart">❤️</div>
+
+<script>
+const phrases = [
+"Te amo yuleimi",
+"Eres la mejor novia del universo.",
+"me encantas desde el dia que te conoci .",
+"Cada día me enamoro más de ti mi yuleimi.",
+"Eres mi sueño mu vida.",
+"aunque peleemos mucho te amo.",
+"Contigo todo es más bonito.",
+"me gustas de verdad desde que te conoci en ese comentario.",
+"me encanta tu naricita.",
+"me gustan tus ojitos.",
+"Eres mi felicidad.",
+"Gracias por existir en mi vida.",
+"Te elegiría en todas mis vidas.",
+"Eres mi paz y mi locura.",
+"Te amo con todo mi ser",
+"Mi amor por ti no tiene fin.",
+"Eres lo que siempre pedí sin saberlo.",
+"Tu amor me hace mejor persona.",
+"me gusta tu oyito del pipi.",
+"Eres mi razón de sonreír.",
+"Te amo más cada segundo.",
+"Eres mi estrella favorita.",
+"Mi corazón late por ti.",
+"Eres mi hogar.",
+"Te amo hoy, mañana y siempre.",
+"Mi mundo eres tú.",
+"Eres mi mayor bendición.",
+"Todo es perfecto contigo.",
+"Eres mi mejor historia de amor.",
+"Te amo más que ayer y menos que mañana.",
+"Eres mi persona soñada.",
+"Tu amor es mi tesoro.",
+"Eres mi casualidad más bonita.",
+"Te amo infinitamente.",
+"Eres mi felicidad eterna.",
+"Mi alma te reconoce.",
+"Eres mi milagro diario.",
+"No dejo de pensar en ti.",
+"Te amo con locura.",
+"Eres mi todo.",
+"Mi corazón tiene tu nombre.",
+"Eres mi mejor decisión.",
+"Te amo sin condiciones.",
+"Eres mi inspiración.",
+"Mi vida cambió contigo.",
+"Te amo hasta el infinito.",
+"Eres mi magia.",
+"Mi sonrisa es por ti.",
+"Eres mi destino.",
+"Te amo más que a nada.",
+"Eres mi amor verdadero.",
+"Mi sueño eres tú.",
+"Eres mi alegría.",
+"Te amo con el alma.",
+"Eres mi sol en días grises.",
+"Mi amor por ti crece siempre.",
+"Eres mi persona especial.",
+"Te amo más de lo que imaginas.",
+"Eres mi razón de ser.",
+"Mi corazón solo te pertenece.",
+"Eres mi regalo de la vida.",
+"Te amo con todo mi corazón.",
+"Eres mi mejor coincidencia.",
+"Mi vida eres tú.",
+"Eres mi felicidad favorita.",
+"Te amo sin límites.",
+"Eres mi amor eterno.",
+"Mi mundo gira alrededor de ti.",
+"Eres mi ilusión más bonita.",
+"Te amo cada instante.",
+"Eres mi luz.",
+"Mi amor por ti no se apaga.",
+"Eres mi sueño cumplido.",
+"Te amo para siempre.",
+"Eres mi universo.",
+"Mi corazón sonríe por ti.",
+"Eres mi razón de amar.",
+"Te amo más de lo que puedo decir.",
+"Eres mi mejor regalo.",
+"Mi amor por ti es real.",
+"Eres mi persona ideal.",
+"Te amo con todo lo que soy.",
+"Eres mi felicidad infinita.",
+"Mi vida te ama.",
+"Eres mi todo absoluto.",
+"Te amo sin final.",
+"Eres mi amor de verdad.",
+"Mi corazón te eligió.",
+"Eres mi historia favorita.",
+"Te amo más cada latido.",
+"Eres mi siempre."
+];
+
+let index = 0;
+const heart = document.getElementById("heart");
+
+heart.addEventListener("click", () => {
+    const text = document.createElement("div");
+    text.className = "floating-text";
+    text.textContent = phrases[index];
+
+    text.style.left = Math.random() * (window.innerWidth - 300) + "px";
+    text.style.top = (window.innerHeight - 150) + "px";
+
+    document.body.appendChild(text);
+
+    setTimeout(() => {
+        text.remove();
+    }, 10000);
+
+    index = (index + 1) % phrases.length;
+});
+
+// Estrellas
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.top = Math.random() * window.innerHeight + "px";
+    star.style.animationDuration = (Math.random() * 3 + 1) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
+
